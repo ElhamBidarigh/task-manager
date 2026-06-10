@@ -1,20 +1,20 @@
 // src/store/tasksSlice.js
 // ─────────────────────────────────────────────────────
-// Tasks slice با قابلیت undo/redo
+// Tasks slice undo/redo
 //
-// مفهوم کلیدی: history pattern
-//  past: [state1, state2, ...]   ← برای undo
+// history pattern
+//  past: [state1, state2, ...]   ←  undo
 //  present: currentState
-//  future: [stateA, stateB, ...] ← برای redo
+//  future: [stateA, stateB, ...] ←  redo
 // ─────────────────────────────────────────────────────
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
-// شبیه‌سازی یک mock API برای save
+// mock API ← save
 export const saveTask = createAsyncThunk(
   "tasks/saveTask",
   async (task) => {
-    await new Promise((r) => setTimeout(r, 300)); // تاخیر مصنوعی
+    await new Promise((r) => setTimeout(r, 300)); // Delay
     return task;
   }
 );
@@ -30,7 +30,7 @@ const tasksSlice = createSlice({
   name: "tasks",
   initialState: {
     past:    [],
-    present: initialTasks,  // آرایه task‌های فعلی
+    present: initialTasks,  // task‌
     future:  [],
     saving:  false,
     filter:  "all",         // all | active | done
@@ -38,10 +38,10 @@ const tasksSlice = createSlice({
 
   reducers: {
     // ── history helper ─────────────────────────────
-    // قبل از هر تغییر، present را به past push می‌کنیم
+    //    present ← past push 
     _pushHistory(state) {
       state.past.push([...state.present]);
-      state.future = [];   // وقتی action جدید داریم، future پاک میشه
+      state.future = [];   // When we have a new action, the future is cleared
     },
 
     addTask(state, action) {
